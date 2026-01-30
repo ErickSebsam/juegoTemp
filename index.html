@@ -54,10 +54,10 @@
 
       if (win) {
         game.className = 'game win';
-        message.textContent = '🏆 ¡VICTORIA! ¡Lo lograste!';
+        message.textContent = ' ¡VICTORIA! ¡Lo lograste!';
       } else {
         game.className = 'game lose';
-        message.textContent = `☠️ ¡Tiempo agotado! El número era ${secret}`;
+        message.textContent = ` ¡Tiempo agotado! El número era ${secret}`;
       }
     }
 
@@ -80,13 +80,13 @@
 
       if (diff <= 5) {
         game.classList.add('hot');
-        message.textContent = '🔥 CALIENTE';
+        message.textContent = ' CALIENTE';
       } else if (diff <= 15) {
         game.classList.add('warm');
-        message.textContent = '🟡 TIBIO';
+        message.textContent = 'TIBIO';
       } else {
         game.classList.add('cold');
-        message.textContent = '❄️ FRÍO';
+        message.textContent = 'FRÍO';
       }
 
       input.value = '';
