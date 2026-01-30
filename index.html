@@ -1,14 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="estilos.css">
-    <title>Temperatura</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Juego de Temperatura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    
-    
+
+  <div class="game" id="game">
+    <h1> Adivina el Número</h1>
+    <p>Piensa en la temperatura… no en la lógica </p>
+
+    <div class="timer">⏱Tiempo: <span id="time">30</span>s</div>
+
+    <input type="number" id="guess" placeholder="Número (1 - 100)" min="1" max="100" />
+    <button id="btn">PROBAR</button>
+
+    <div class="message" id="message"></div>
+    <div class="history" id="history">Intentos previos: —</div>
+  </div>
+
+  <script>
+    const secret = Math.floor(Math.random() * 100) + 1;
+    const timeEl = document.getElementById('time');
+    const input = document.getElementById('guess');
+    const button = document.getElementById('btn');
+    const message = document.getElementById('message');
+    const historyEl = document.getElementById('history');
+    const game = document.getElementById('game');
+
+    let time = 30;
+    let attempts = [];
+    let active = true;
+
+    const timer = setInterval(() => {
+      if (!active) return;
+
+      time--;
+      timeEl.textContent = time;
+
+      if (time <= 0) {
+        endGame(false);
+      }
+    }, 1000);
+
+    function endGame(win) {
+      active = false;
+      clearInterval(timer);
+      input.disabled = true;
+      button.disabled = true;
+
+      if (win) {
+        game.className = 'game win';
+        message.textContent = '🏆 ¡VICTORIA! ¡Lo lograste!';
+      } else {
+        game.className = 'game lose';
+        message.textContent = `☠️ ¡Tiempo agotado! El número era ${secret}`;
+      }
+    }
+
+    function checkGuess() {
+      if (!active) return;
+
+      const value = Number(input.value);
+      if (!value || value < 1 || value > 100) return;
+
+      const diff = Math.abs(value - secret);
+      attempts.push(value);
+      historyEl.textContent = 'Intentos previos: ' + attempts.join(' - ');
+
+      game.classList.remove('cold', 'warm', 'hot');
+
+      if (diff === 0) {
+        endGame(true);
+        return;
+      }
+
+      if (diff <= 5) {
+        game.classList.add('hot');
+        message.textContent = '🔥 CALIENTE';
+      } else if (diff <= 15) {
+        game.classList.add('warm');
+        message.textContent = '🟡 TIBIO';
+      } else {
+        game.classList.add('cold');
+        message.textContent = '❄️ FRÍO';
+      }
+
+      input.value = '';
+      input.focus();
+    }
+
+    button.addEventListener('click', checkGuess);
+    input.addEventListener('keyup', e => {
+      if (e.key === 'Enter') checkGuess();
+    });
+
+    // Solo para debugging (quitar en producción)
+    console.log('Número secreto:', secret);
+  </script>
 
 </body>
 </html>
